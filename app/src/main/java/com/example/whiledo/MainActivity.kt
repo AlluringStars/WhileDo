@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Button
+import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,6 +50,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     var sum by remember { mutableStateOf(0.0) } //сумма ряда
     var lastTerm by remember { mutableStateOf(0.0) } //последнее слагаемое
     var count by remember { mutableStateOf(0) } //кол-во повторений цикла
+    var errorMessage by remember { mutableStateOf("") } //для ошибки
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -63,10 +65,19 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         // Поле ввода точности вычислений
         OutlinedTextField(
             value = epsilon,
-            onValueChange = { epsilon = it },
+            onValueChange = {
+                epsilon = it
+                errorMessage = ""
+            },
             label = { Text("Введите ε") },
             modifier = Modifier.fillMaxWidth(),
-            singleLine = true
+            singleLine = true,
+            isError = errorMessage.isNotEmpty(),
+            supportingText = {
+                if (errorMessage.isNotEmpty()) {
+                    Text(text = errorMessage)
+                }
+            }
         )
 
         //Кнопка вычисления и алгоритм
@@ -76,19 +87,28 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
             onClick = {
                 val eps = epsilon.replace(',', '.').toDoubleOrNull()
 
-                if (eps != null && eps >= 0.00000001 && eps.isFinite()) {
+                // Обнуляем предыдущие результаты
+                sum = 0.0
+                lastTerm = 0.0
+                count = 0
 
-                    // Обнуляем предыдущие результаты
-                    sum = 0.0
-                    lastTerm = 0.0
-                    count = 0
+                // Проверяем введённые данные
+                if (epsilon.isBlank()) {
+                    errorMessage = "Введите значение ε"
+                } else if (eps == null || !eps.isFinite()) {
+                    errorMessage = "Введите корректное число"
+                } else if (eps <= 0) {
+                    errorMessage = "Число должно быть больше нуля"
+                } else if (eps < 0.00000001) {
+                    errorMessage = "Введённое число слишком маленькое"
+                } else {
 
-                    var n = 1 // Номер первого слагаемого
+                    errorMessage = ""
 
-                    // Вычисляем первое слагаемое (текущее)
-                    var term = 1.0 / (n.toDouble() * n)
+                    var n = 1 //номер 1го слагаемого
+                    var term = 1.0 / (n.toDouble() * n) //вычисляем 1ое слагаемое (текущее)
 
-                    // !!!!!!! Цикл
+                    //!!!!!!!!Цикл
                     while (term >= eps) {
                         sum = sum + term
                         count++
@@ -96,8 +116,8 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
                         n++
                         term = 1.0 / (n.toDouble() * n)
                     }
-                    // Сохраняем слагаемое, остановившее цикл
-                    lastTerm = term
+
+                    lastTerm = term //сохраняем слагаемое, остановившее цикл
                 }
             },
             modifier = Modifier.fillMaxWidth()
@@ -112,8 +132,17 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(8.dp))
 
         //$ = подставление значения переменной в строку (строковый шаблон)
-        Text(text = "Сумма ряда: $sum")
-        Text(text = "Последнее слагаемое: $lastTerm")
+        //%.6f = шаблон форматирования дрробного числа (6 знаков после запятой, f=дробное число)
+        Text(
+            text = "Сумма ряда: ${
+                String.format(Locale.US, "%.6f", sum)
+            }"
+        )
+        Text(
+            text = "Последнее слагаемое: ${
+                String.format(Locale.US, "%.10f", lastTerm)
+            }"
+        )
         Text(text = "Количество повторений: $count")
     }
 }
