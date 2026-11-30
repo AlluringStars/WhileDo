@@ -16,6 +16,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,6 +44,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
+    var epsilon by remember { mutableStateOf("") }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -45,6 +54,16 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     ) {
         Text(text = "Вычисление суммы ряда")
         Text(text = "1 + 1/4 + 1/9 + 1/16 + ...")
+        Spacer(modifier = Modifier.height(20.dp))
+
+        // Поле ввода точности вычислений
+        OutlinedTextField(
+            value = epsilon,
+            onValueChange = { epsilon = it },
+            label = { Text("Введите ε") },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true
+        )
     }
 }
 
