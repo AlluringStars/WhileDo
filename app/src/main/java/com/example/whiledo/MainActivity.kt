@@ -27,6 +27,24 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Button
 import java.util.Locale
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.example.whiledo.ui.theme.LavenderBackground
+import com.example.whiledo.ui.theme.Lavender
+import com.example.whiledo.ui.theme.LightPurple
+import com.example.whiledo.ui.theme.BrightPurple
+import com.example.whiledo.ui.theme.BrightPink
+import com.example.whiledo.ui.theme.LightPink
+import com.example.whiledo.ui.theme.DarkPurple
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,15 +72,37 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .background(LavenderBackground)
+            .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(text = "Вычисление суммы ряда")
-        Text(text = "1 + 1/4 + 1/9 + 1/16 + ...")
+
+        Text(
+            text = "Вычисление суммы ряда",
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Medium,
+            color = DarkPurple
+        )
+        Spacer(modifier = Modifier.height(24.dp))
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = Lavender
+            )
+        ) {
+            Text(
+                text = "S = 1 + 1/4 + 1/9 + 1/16 + ...",
+                modifier = Modifier.padding(16.dp),
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Medium,
+                color = DarkPurple
+            )
+        }
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Поле ввода точности вычислений
+        // Поле ввода вычислений
         OutlinedTextField(
             value = epsilon,
             onValueChange = {
@@ -77,7 +117,19 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
                 if (errorMessage.isNotEmpty()) {
                     Text(text = errorMessage)
                 }
-            }
+            },
+            shape = RoundedCornerShape(12.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = BrightPurple,
+                unfocusedBorderColor = LightPurple,
+                focusedLabelColor = BrightPurple,
+                unfocusedLabelColor = DarkPurple,
+                focusedTextColor = DarkPurple,
+                unfocusedTextColor = DarkPurple,
+                focusedContainerColor = Color.White,
+                unfocusedContainerColor = Color.White,
+                cursorColor = BrightPurple
+            )
         )
 
         //Кнопка вычисления и алгоритм
@@ -102,7 +154,6 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
                 } else if (eps < 0.00000001) {
                     errorMessage = "Введённое число слишком маленькое"
                 } else {
-
                     errorMessage = ""
 
                     var n = 1 //номер 1го слагаемого
@@ -120,30 +171,86 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
                     lastTerm = term //сохраняем слагаемое, остановившее цикл
                 }
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp),
+            shape = RoundedCornerShape(26.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = BrightPurple,
+                contentColor = Color.White
+            )
         ) {
-            Text(text = "Вычислить")
+            Text(
+                text = "Вычислить",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Medium
+            )
         }
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        Text(text = "Результаты вычислений")
-
-        Spacer(modifier = Modifier.height(8.dp))
-
         //$ = подставление значения переменной в строку (строковый шаблон)
         //%.6f = шаблон форматирования дрробного числа (6 знаков после запятой, f=дробное число)
-        Text(
-            text = "Сумма ряда: ${
-                String.format(Locale.US, "%.6f", sum)
-            }"
-        )
-        Text(
-            text = "Последнее слагаемое: ${
-                String.format(Locale.US, "%.10f", lastTerm)
-            }"
-        )
-        Text(text = "Количество повторений: $count")
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = LightPink
+            )
+        ) {
+            Column(
+                modifier = Modifier.padding(20.dp)
+            ) {
+                Text(
+                    text = "Результаты вычислений",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = BrightPurple
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = "Сумма ряда",
+                    fontSize = 14.sp,
+                    color = DarkPurple
+                )
+                Text(
+                    text = String.format(Locale.US, "%.6f", sum),
+                    fontSize = 32.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = BrightPurple
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                HorizontalDivider(
+                    thickness = 1.dp,
+                    color = BrightPink
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    text = "Последнее слагаемое",
+                    fontSize = 14.sp,
+                    color = DarkPurple
+                )
+                Text(
+                    text = String.format(Locale.US, "%.10f", lastTerm),
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = DarkPurple
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    text = "Количество повторений",
+                    fontSize = 14.sp,
+                    color = DarkPurple
+                )
+                Text(
+                    text = "$count",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = DarkPurple
+                )
+            }
+        }
     }
 }
 
