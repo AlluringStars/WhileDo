@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.Button
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,6 +46,9 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     var epsilon by remember { mutableStateOf("") }
+    var sum by remember { mutableStateOf(0.0) } //сумма ряда
+    var lastTerm by remember { mutableStateOf(0.0) } //последнее слагаемое
+    var count by remember { mutableStateOf(0) } //кол-во повторений цикла
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -64,6 +68,29 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
             singleLine = true
         )
+
+        //Кнопка вычисления и алгоритм
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = {
+                // Здесь будет алгоритм вычисления
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = "Вычислить")
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(text = "Результаты вычислений")
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        //$ = подставление значения переменной в строку (строковый шаблон)
+        Text(text = "Сумма ряда: $sum")
+        Text(text = "Последнее слагаемое: $lastTerm")
+        Text(text = "Количество повторений: $count")
     }
 }
 
