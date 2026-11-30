@@ -74,7 +74,31 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 
         Button(
             onClick = {
-                // Здесь будет алгоритм вычисления
+                val eps = epsilon.replace(',', '.').toDoubleOrNull()
+
+                if (eps != null && eps >= 0.00000001 && eps.isFinite()) {
+
+                    // Обнуляем предыдущие результаты
+                    sum = 0.0
+                    lastTerm = 0.0
+                    count = 0
+
+                    var n = 1 // Номер первого слагаемого
+
+                    // Вычисляем первое слагаемое (текущее)
+                    var term = 1.0 / (n.toDouble() * n)
+
+                    // !!!!!!! Цикл
+                    while (term >= eps) {
+                        sum = sum + term
+                        count++
+
+                        n++
+                        term = 1.0 / (n.toDouble() * n)
+                    }
+                    // Сохраняем слагаемое, остановившее цикл
+                    lastTerm = term
+                }
             },
             modifier = Modifier.fillMaxWidth()
         ) {
